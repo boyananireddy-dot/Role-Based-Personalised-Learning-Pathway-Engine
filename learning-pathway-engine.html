@@ -3,64 +3,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PathForge — AI Learning Pathway Engine</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<title>PathForge Dashboard — AI Learning Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a0f;
-    --surface: #111118;
-    --card: #16161f;
-    --border: #2a2a3a;
-    --accent: #7c6af7;
-    --accent2: #f76a8c;
+    --bg: #050510;
+    --surface: rgba(16, 16, 28, 0.6);
+    --card: rgba(25, 25, 45, 0.4);
+    --border: rgba(255, 255, 255, 0.1);
+    --accent: #00F2FE; /* Cyan */
+    --accent2: #7000FF; /* Purple */
     --accent3: #6af7c4;
-    --text: #e8e8f0;
-    --muted: #6b6b85;
-    --glow: rgba(124, 106, 247, 0.15);
+    --text: #ffffff;
+    --muted: #8e8eb2;
+    --glow: rgba(0, 242, 254, 0.15);
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     background: var(--bg);
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(0, 242, 254, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(112, 0, 255, 0.1) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(0, 242, 254, 0.05) 0px, transparent 50%);
     color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
+    font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow: hidden;
   }
 
-  /* Background grid */
-  body::before {
-    content: '';
-    position: fixed; inset: 0; z-index: 0;
-    background-image:
-      linear-gradient(rgba(124,106,247,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(124,106,247,0.04) 1px, transparent 1px);
-    background-size: 48px 48px;
-    pointer-events: none;
+  .dashboard-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
   }
 
-  /* Orb */
-  .orb {
-    position: fixed;
-    width: 600px; height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(124,106,247,0.12) 0%, transparent 70%);
-    top: -200px; left: -100px;
-    pointer-events: none; z-index: 0;
-    animation: orbFloat 8s ease-in-out infinite;
-  }
-  .orb2 {
-    top: auto; bottom: -200px; left: auto; right: -100px;
-    background: radial-gradient(circle, rgba(247,106,140,0.08) 0%, transparent 70%);
-    animation-delay: -4s;
-  }
-  @keyframes orbFloat {
-    0%, 100% { transform: translateY(0px) scale(1); }
-    50% { transform: translateY(30px) scale(1.05); }
+  /* --- SIDEBAR --- */
+  .sidebar {
+    width: 280px;
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(40px);
+    border-right: 1px solid var(--border);
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    z-index: 10;
   }
 
-  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .sidebar-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.6rem;
+    letter-spacing: -0.02em;
+  }
+  .sidebar-logo span { color: var(--accent); }
+
+  .nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .nav-item {
+    padding: 14px 20px;
+    border-radius: 16px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .nav-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+  }
+
+  .nav-item.active {
+    background: rgba(0, 242, 254, 0.12);
+    color: var(--accent);
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.15), inset 0 0 10px rgba(0, 242, 254, 0.1);
+  }
+
+  /* --- MAIN PANEL --- */
+  .main-panel {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px 60px;
+    position: relative;
+  }
+
+  .top-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+  }
+
+  .search-bar {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    padding: 12px 24px;
+    width: 340px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+  }
+
+  .container { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
 
   /* Header */
   header {
@@ -72,7 +149,7 @@
     font-weight: 800; font-size: 1.4rem;
     letter-spacing: -0.02em;
     background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
   .logo span { color: var(--muted); -webkit-text-fill-color: var(--muted); font-weight: 400; }
   .badge {
@@ -93,14 +170,15 @@
   .hero h1 em {
     font-style: normal;
     background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
   .hero p { font-size: 1.05rem; color: var(--muted); max-width: 500px; margin: 0 auto; line-height: 1.7; }
 
   /* Input card */
   .input-card {
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: rgba(22, 22, 31, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(124, 106, 247, 0.2);
     border-radius: 20px;
     padding: 36px;
     margin-bottom: 36px;
@@ -113,9 +191,134 @@
     background: linear-gradient(90deg, transparent, var(--accent), transparent);
     opacity: 0.5;
   }
-  .input-card:focus-within { border-color: rgba(124,106,247,0.4); }
+  /* --- AUTHENTICATION UI --- */
+  #auth-container {
+    max-width: 420px; margin: 80px auto; padding: 40px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  }
+  #auth-container h2 {
+    font-family: 'Syne', sans-serif; font-size: 1.8rem;
+    margin-bottom: 24px; color: var(--text);
+  }
+  .auth-field {
+    text-align: left; margin-bottom: 20px;
+  }
+  .auth-field label {
+    display: block; margin-bottom: 8px;
+  }
+  .password-wrapper { position: relative; }
+  .password-wrapper input { padding-right: 40px; }
+  .toggle-password {
+    position: absolute; right: 12px; top: 12px;
+    cursor: pointer; color: var(--muted); font-size: 0.9rem;
+  }
+  .auth-options {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; margin-bottom: 24px; color: var(--muted);
+  }
+  .auth-options a { color: var(--accent); text-decoration: none; }
+  .auth-options a:hover { text-decoration: underline; }
+  .auth-error {
+    color: var(--accent2); font-size: 0.85rem; margin-top: 16px;
+    background: rgba(247,106,140,0.1); padding: 10px; border-radius: 8px;
+    display: none;
+  }
+  #app-container { display: none; }
+  
+  /* Top Bar (for Logout) */
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 24px; background: rgba(0,0,0,0.2);
+    border-bottom: 1px solid var(--border); font-size: 0.85rem;
+  }
+  .logout-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--text);
+    padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.2s;
+  }
+  .logout-btn:hover { background: rgba(247,106,140,0.15); border-color: var(--accent2); color: var(--accent2); }
 
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  /* --- STUDY COMPANION CHAT --- */
+  .chat-fab {
+    position: fixed; bottom: 28px; right: 88px; z-index: 100;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; color: #fff; font-size: 1.5rem;
+    cursor: pointer; display: none; align-items: center; justify-content: center;
+    box-shadow: 0 8px 32px rgba(124,106,247,0.4);
+    transition: transform 0.2s;
+  }
+  .chat-fab.visible { display: flex; }
+  .chat-fab:hover { transform: scale(1.05); }
+  
+  .chat-window {
+    position: fixed; bottom: 100px; right: 28px; z-index: 101;
+    width: 360px; max-width: calc(100vw - 56px); height: 500px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; display: none; flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5); overflow: hidden;
+  }
+  .chat-window.open { display: flex; animation: slideUp 0.3s ease; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  
+  .chat-header {
+    padding: 16px 20px; background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .chat-header h3 { font-family: 'Syne', sans-serif; font-size: 1rem; margin: 0; display: flex; align-items: center; gap: 8px; }
+  .close-chat { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.2rem; }
+  .close-chat:hover { color: var(--text); }
+  
+  .chat-body {
+    flex: 1; padding: 16px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .chat-msg { max-width: 85%; padding: 12px 16px; border-radius: 14px; font-size: 0.85rem; line-height: 1.5; }
+  .chat-msg.ai { background: var(--surface); color: var(--text); border-top-left-radius: 4px; border: 1px solid var(--border); }
+  .chat-msg.user { background: var(--glow); color: var(--text); align-self: flex-end; border-top-right-radius: 4px; border: 1px solid rgba(124,106,247,0.3); }
+  .chat-msg p { margin-bottom: 8px; }
+  .chat-msg p:last-child { margin-bottom: 0; }
+  .chat-msg strong { color: var(--accent3); }
+  .chat-msg .example { background: rgba(0,0,0,0.2); padding: 8px; border-radius: 6px; font-family: monospace; font-size: 0.8rem; color: var(--accent2); margin: 8px 0; }
+  
+  .chat-input-area {
+    padding: 16px; border-top: 1px solid var(--border);
+    display: flex; gap: 8px; background: var(--surface);
+  }
+  .chat-input-area input {
+    flex: 1; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 20px; padding: 10px 16px; color: var(--text); font-size: 0.85rem;
+  }
+  .chat-input-area input:focus { border-color: var(--accent); outline: none; }
+  .chat-send {
+    background: var(--accent); border: none; width: 38px; height: 38px;
+    border-radius: 50%; color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .typing-indicator { font-size: 0.8rem; color: var(--muted); font-style: italic; display: none; padding: 0 16px 12px; }
+  .typing-indicator.active { display: block; }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 8px; margin-bottom: 24px;
+    background: var(--surface); padding: 6px; border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .tab {
+    flex: 1; text-align: center; padding: 12px;
+    border-radius: 10px; cursor: pointer;
+    font-size: 0.85rem; font-weight: 600; color: var(--muted);
+    transition: all 0.3s; border: 1px solid transparent;
+  }
+  .tab.active {
+    background: var(--card); color: var(--accent);
+    border-color: var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  @media (max-width: 800px) { .form-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
 
   .field { display: flex; flex-direction: column; gap: 8px; }
@@ -194,17 +397,21 @@
 
   /* Sections */
   .section {
-    background: var(--card); border: 1px solid var(--border);
+    background: rgba(22, 22, 31, 0.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(124, 106, 247, 0.1);
     border-radius: 16px; margin-bottom: 20px; overflow: hidden;
+    transition: transform 0.2s;
   }
+  .section:hover { transform: translateY(-2px); border-color: rgba(124, 106, 247, 0.3); }
   .section-header {
     padding: 18px 24px;
     display: flex; align-items: center; gap: 12px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     cursor: pointer;
     transition: background 0.2s;
   }
-  .section-header:hover { background: rgba(255,255,255,0.02); }
+  .section-header:hover { background: rgba(255,255,255,0.03); }
   .section-icon {
     width: 34px; height: 34px; border-radius: 9px;
     display: flex; align-items: center; justify-content: center;
@@ -279,6 +486,13 @@
   .icon-5 { background: rgba(106,196,247,0.12); }
   .icon-6 { background: rgba(196,247,106,0.12); }
   .icon-7 { background: rgba(247,154,106,0.12); }
+  .icon-8 { background: rgba(124,247,196,0.15); }
+
+  .icon-9 { background: rgba(247,106,204,0.12); }
+  .icon-10 { background: rgba(106,124,247,0.12); }
+  .icon-11 { background: rgba(247,222,106,0.12); }
+  .icon-12 { background: rgba(106,247,150,0.12); }
+  .icon-13 { background: rgba(204,106,247,0.15); }
 
   /* Error */
   .error-msg {
@@ -308,32 +522,318 @@
   }
   .scroll-top.visible { display: flex; }
   .scroll-top:hover { transform: translateY(-3px); }
+  #scrollTop { background: var(--accent); }
+  .scroll-top { cursor: pointer; }
+  /* Map scroll top to our new panel scroll */
+  /* Mobile Responsive */
+  @media (max-width: 992px) {
+    .sidebar { width: 80px; padding: 40px 10px; align-items: center; }
+    .sidebar-logo span, .nav-item span + span { display: none; }
+    .nav-item { padding: 14px; justify-content: center; }
+    .main-panel { padding: 30px 20px; }
+    .search-bar { width: 100%; }
+  }
+  @media (max-width: 600px) {
+    .dashboard-layout { flex-direction: column; height: auto; overflow: visible; }
+    .sidebar { width: 100%; height: auto; flex-direction: row; overflow-x: auto; padding: 15px; position: sticky; top: 0; }
+    .main-panel { height: auto; overflow: visible; }
+  }
+
+  /* --- PROFILE SECTION --- */
+  .profile-container {
+    display: none;
+    animation: fadeInUp 0.5s ease;
+  }
+  .profile-container.active { display: block; }
+  
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
+  }
+  
+  .profile-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 30px;
+    text-align: center;
+    backdrop-filter: blur(20px);
+  }
+  
+  .profile-avatar-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+  }
+  
+  .profile-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(0, 242, 254, 0.3);
+    overflow: hidden;
+  }
+
+  .profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .edit-avatar-btn {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.2s;
+  }
+  .edit-avatar-btn:hover { transform: scale(1.1); }
+  
+  .profile-info h3 { font-family: 'Syne', sans-serif; margin-bottom: 5px; }
+  .profile-info p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+  
+  .history-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 30px;
+    backdrop-filter: blur(20px);
+  }
+  
+  .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  
+  .clear-history {
+    background: rgba(255, 50, 50, 0.1);
+    color: #ff4d4d;
+    border: 1px solid rgba(255, 50, 50, 0.2);
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .clear-history:hover { background: #ff4d4d; color: #fff; }
+  
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+  }
+  
+  .history-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+  }
+  .history-item:hover { background: rgba(255, 255, 255, 0.06); border-color: var(--accent); }
+  
+  .history-content { display: flex; flex-direction: column; gap: 4px; }
+  .history-query { font-weight: 600; font-size: 0.95rem; }
+  .history-date { font-size: 0.75rem; color: var(--muted); }
+  
+  .delete-history-item {
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 5px;
+    transition: color 0.2s;
+  }
+  .delete-history-item:hover { color: #ff4d4d; }
+
+  /* Auth Switch */
+  .auth-switch {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .auth-switch span {
+    color: var(--accent);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .auth-switch span:hover { text-decoration: underline; }
+
+  /* Interactive Search Bar */
+  .search-bar input {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    width: 100%;
+    outline: none;
+    padding: 0;
+  }
+  .search-bar input::placeholder { color: var(--muted); }
+
+  @media (max-width: 992px) {
+    .profile-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
 <div class="orb"></div>
 <div class="orb orb2"></div>
 
-<div class="container">
-  <header>
-    <div class="logo">Path<span>Forge</span></div>
-    <div class="badge">✦ AI-Powered</div>
-  </header>
-
-  <div class="hero">
-    <h1>Your <em>Personalized</em><br>Learning Pathway</h1>
-    <p>Enter your current skills and target role — AI will forge a precision roadmap to get you there.</p>
+<!-- AUTHENTICATION SCREEN -->
+<div id="auth-container">
+  <h2 id="authTitle">Sign In to PathForge</h2>
+  <div class="auth-field" id="nameField" style="display:none">
+    <label>Full Name</label>
+    <input type="text" id="authName" placeholder="Alex Chen">
   </div>
+  <div class="auth-field">
+    <label>Email Address</label>
+    <input type="email" id="authEmail" placeholder="admin@pathforge.com">
+  </div>
+  <div class="auth-field">
+    <label>Password</label>
+    <div class="password-wrapper">
+      <input type="password" id="authPassword" placeholder="••••••••">
+      <span class="toggle-password" onclick="togglePasswordVisibility()">👁️</span>
+    </div>
+  </div>
+  <div class="auth-options" id="authOptions">
+    <label><input type="checkbox" id="authRemember"> Remember me</label>
+    <a href="#">Forgot Password?</a>
+  </div>
+  <button class="generate-btn" id="loginBtn" onclick="handleAuth()" style="margin-top:0">
+    <span class="btn-shimmer"></span>
+    <span id="btnText">Secure Login 🔒</span>
+  </button>
+  <div class="auth-switch" id="authSwitch">
+    Don't have an account? <span onclick="toggleAuthMode()">Sign Up</span>
+  </div>
+  <div class="auth-error" id="authError"></div>
+</div>
 
+<!-- PROTECTED DASHBOARD -->
+<div id="app-container">
+  <div class="dashboard-layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-logo">Path<span>Forge</span></div>
+      <div class="nav-menu">
+        <div class="nav-item active" id="tab-career" onclick="setMode('career')"><span>🚀</span> <span>Roadmap</span></div>
+        <div class="nav-item" id="tab-skill" onclick="setMode('skill')"><span>🎯</span> <span>Skills</span></div>
+        <div class="nav-item" id="tab-ultimate" onclick="setMode('ultimate')"><span>🧠</span> <span>Ultimate</span></div>
+        <div class="nav-item" id="tab-adaptive" onclick="setMode('adaptive')"><span>🧬</span> <span>Adaptive</span></div>
+        <div class="nav-item" id="tab-graph" onclick="setMode('graph')"><span>🕸️</span> <span>Graph</span></div>
+        <div class="nav-item" id="tab-jobsim" onclick="setMode('jobsim')"><span>🏢</span> <span>Simulation</span></div>
+        <div class="nav-item" id="tab-ualix" onclick="setMode('ualix')"><span>🌌</span> <span>UALI-X</span></div>
+        <div class="nav-item" id="tab-profile" onclick="setMode('profile')"><span>👤</span> <span>Profile</span></div>
+      </div>
+      <div class="nav-menu" style="flex: 0; margin-top: auto;">
+        <div class="nav-item" onclick="handleLogout()"><span>🚪</span> <span>Logout</span></div>
+      </div>
+    </div>
+    <!-- MAIN PANEL -->
+    <div class="main-panel">
+      <div class="top-navbar">
+        <div class="search-bar">
+          <span>🔍</span> 
+          <input type="text" id="globalSearch" placeholder="Search resources, skills..." onkeypress="handleSearchKeyPress(event)">
+        </div>
+        <div class="user-profile" onclick="setMode('profile')" style="cursor:pointer">
+          <div style="text-align: right;">
+            <div id="headerUserName" style="font-weight: 600; font-size: 0.9rem;">Alex Chen</div>
+            <div id="headerUserStatus" style="font-size: 0.75rem; color: var(--muted);">Pro Member</div>
+          </div>
+          <div class="avatar" id="headerAvatar">AC</div>
+        </div>
+      </div>
+      <div class="container" style="max-width: 1000px; margin: 0 auto;">
+
+        <div class="hero" id="mainHero" style="text-align: left; padding: 0 0 40px 0;">
+          <h1>Forging Your <em>Mastery</em></h1>
+          <p>The hepta-mode intelligence engine is ready. Select an architecture on the left to begin.</p>
+        </div>
+
+        <!-- PROFILE VIEW -->
+        <div id="profile-view" class="profile-container">
+          <div class="profile-grid">
+            <div class="profile-card">
+              <div class="profile-avatar-wrapper">
+                <div class="profile-avatar" id="profileAvatarBig">AC</div>
+                <label class="edit-avatar-btn">
+                  📷
+                  <input type="file" id="avatarUpload" hidden onchange="handleAvatarUpload(event)">
+                </label>
+              </div>
+              <div class="profile-info">
+                <h3 id="profileNameDisplay">Alex Chen</h3>
+                <p id="profileEmailDisplay">alex@pathforge.com</p>
+              </div>
+              <div class="form-grid" style="grid-template-columns: 1fr; gap: 15px;">
+                <div class="field">
+                  <label>Full Name</label>
+                  <input type="text" id="editName">
+                </div>
+                <div class="field">
+                  <label>Phone Number</label>
+                  <input type="text" id="editPhone" placeholder="+1 234 567 890">
+                </div>
+                <div class="field">
+                  <label>Bio</label>
+                  <textarea id="editBio" placeholder="Tell us about your learning goals..."></textarea>
+                </div>
+                <button class="generate-btn" onclick="saveProfileChanges()" style="margin-top: 10px;">
+                  Save Profile
+                </button>
+              </div>
+            </div>
+            <div class="history-section">
+              <div class="history-header">
+                <h3>Search History</h3>
+                <button class="clear-history" onclick="clearHistory()">Clear All</button>
+              </div>
+              <div class="history-list" id="historyList">
+                <!-- History items will be injected here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="engine-inputs">
   <div class="input-card">
     <div class="form-grid">
       <div class="field full">
-        <label>Current Skills</label>
-        <textarea id="currentSkills" placeholder="e.g. HTML, CSS, basic JavaScript, some Python basics..."></textarea>
+        <label id="skillLabel">Current Skills (with proficiency if known)</label>
+        <textarea id="currentSkills" placeholder="e.g. Python (Intermediate), HTML (Beginner), SQL (None)"></textarea>
       </div>
-      <div class="field">
+      <div class="field full">
         <label>Target Job Role</label>
-        <input type="text" id="targetRole" placeholder="e.g. Frontend Developer, Data Scientist">
+        <input type="text" id="targetRole" placeholder="e.g. Data Scientist, Cloud Architect">
       </div>
       <div class="field">
         <label>Experience Level</label>
@@ -342,6 +842,31 @@
           <option value="intermediate">Intermediate</option>
           <option value="advanced">Advanced</option>
         </select>
+      </div>
+      <div class="field">
+        <label>Learning Preferences</label>
+        <input type="text" id="learningPrefs" placeholder="e.g. Video-based, Hands-on, Certifications">
+      </div>
+      <div class="field">
+        <label>Time Availability (hrs/wk)</label>
+        <input type="number" id="timeAvail" placeholder="e.g. 10">
+      </div>
+      <div class="field full">
+        <label>Completed Courses / Known Topics (Optional)</label>
+        <textarea id="completedCourses" placeholder="e.g. Finished Python for Data Science on Coursera, know basic SQL..."></textarea>
+      </div>
+      <div class="field full" id="advancedContextField" style="display: none;">
+        <label>Advanced Context (Goal, Deadline, Quiz Scores, Behavior, etc.)</label>
+        <textarea id="advancedContext" placeholder="e.g. Goal: Master Fullstack, Deadline: 3 months, Quiz Score: 70%, Burnout: Medium..."></textarea>
+      </div>
+      <div class="field full" id="alpeSignalsField" style="display: none;">
+        <label>Signals & Performance Data (Performance, Speed, Interest, Failure Triggers)</label>
+        <textarea id="alpeSignals" placeholder="e.g. Quiz Score: 40% on APIs, Time on topic: 6hrs, Interest: High in Security..."></textarea>
+      </div>
+      <div class="field full" id="ualixStateField" style="display: none;">
+        <label>System State (JSON Input - Profile, State, Behavior, Industry Trends)</label>
+        <textarea id="ualixState" placeholder='{ "user_profile": { "goal": "Master AI", "level": "Beginner" }, ... }'></textarea>
+        <button class="small-btn" onclick="generateInitialState()">Generate Default State</button>
       </div>
     </div>
     <button class="generate-btn" id="generateBtn" onclick="generateRoadmap()">
@@ -358,78 +883,206 @@
     <div class="loading-steps" id="loadingSteps"></div>
   </div>
 
-  <div id="result">
-    <div class="section open" id="sec1">
-      <div class="section-header" onclick="toggleSection('sec1')">
-        <div class="section-icon icon-1">👤</div>
-        <div class="section-title">User Profile Summary</div>
-        <span class="section-num">01</span>
-        <span class="chevron">▼</span>
-      </div>
-      <div class="section-body" id="body1"></div>
-    </div>
-    <div class="section" id="sec2">
-      <div class="section-header" onclick="toggleSection('sec2')">
-        <div class="section-icon icon-2">🔍</div>
-        <div class="section-title">Skill Gap Analysis</div>
-        <span class="section-num">02</span>
-        <span class="chevron">▼</span>
-      </div>
-      <div class="section-body" id="body2"></div>
-    </div>
-    <div class="section" id="sec3">
-      <div class="section-header" onclick="toggleSection('sec3')">
-        <div class="section-icon icon-3">🎯</div>
-        <div class="section-title">Required Skills for Target Role</div>
-        <span class="section-num">03</span>
-        <span class="chevron">▼</span>
-      </div>
-      <div class="section-body" id="body3"></div>
-    </div>
-    <div class="section" id="sec4">
-      <div class="section-header" onclick="toggleSection('sec4')">
-        <div class="section-icon icon-4">🗺️</div>
-        <div class="section-title">Personalized Learning Roadmap</div>
-        <span class="section-num">04</span>
-        <span class="chevron">▼</span>
-      </div>
-      <div class="section-body" id="body4"></div>
-    </div>
-    <div class="section" id="sec5">
-      <div class="section-header" onclick="toggleSection('sec5')">
-        <div class="section-icon icon-5">📚</div>
-        <div class="section-title">Recommended Resources</div>
-        <span class="section-num">05</span>
-        <span class="chevron">▼</span>
-      </div>
-      <div class="section-body" id="body5"></div>
-    </div>
-    <div class="section" id="sec6">
-      <div class="section-header" onclick="toggleSection('sec6')">
-        <div class="section-icon icon-6">💡</div>
-        <div class="section-title">Explanation of Learning Path</div>
-        <span class="section-num">06</span>
-        <span class="chevron">▼</span>
-      </div>
-      <div class="section-body" id="body6"></div>
-    </div>
-    <div class="section" id="sec7">
-      <div class="section-header" onclick="toggleSection('sec7')">
-        <div class="section-icon icon-7">📅</div>
-        <div class="section-title">Estimated Timeline</div>
-        <span class="section-num">07</span>
-        <span class="chevron">▼</span>
-      </div>
-      <div class="section-body" id="body7"></div>
-    </div>
-  </div>
+  <div id="result"></div>
 
   <footer>Built with <span>PathForge AI</span> · Personalized Learning Engine</footer>
+    <!-- STUDY COMPANION CHAT -->
+    <button class="chat-fab" id="chatFab" onclick="toggleChat()">💬</button>
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-header">
+        <h3><span style="color:var(--accent)">✦</span> Study Companion</h3>
+        <button class="close-chat" onclick="toggleChat()">×</button>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="chat-msg ai">Hello! I'm your AI Study Companion. Ask me anything about your current topics or type <strong>"Test me"</strong> for a quick quiz.</div>
+      </div>
+      <div class="typing-indicator" id="typingIndicator">AI is thinking...</div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Explain useEffect simply..." onkeypress="handleChatKeyPress(event)">
+        <button class="chat-send" onclick="sendChatMessage()">↑</button>
+      </div>
+    </div>
+
+      </div>
+    </div>
+  </div>
 </div>
 
-<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button class="scroll-top" id="scrollTop" onclick="scrollToTop()">▲</button>
 
 <script>
+// --- DATA STORAGE SYSTEM (MOCK DB) ---
+const DB = {
+  getUsers: () => JSON.parse(localStorage.getItem('pf_users') || '[]'),
+  saveUsers: (users) => localStorage.setItem('pf_users', JSON.stringify(users)),
+  
+  getCurrentUser: () => {
+    const email = localStorage.getItem('pf_current_user') || sessionStorage.getItem('pf_current_user');
+    if (!email) return null;
+    return DB.getUsers().find(u => u.email === email);
+  },
+  
+  setCurrentUser: (email, remember) => {
+    if (remember) localStorage.setItem('pf_current_user', email);
+    else sessionStorage.setItem('pf_current_user', email);
+  },
+  
+  updateUser: (email, data) => {
+    const users = DB.getUsers();
+    const idx = users.findIndex(u => u.email === email);
+    if (idx !== -1) {
+      users[idx] = { ...users[idx], ...data };
+      DB.saveUsers(users);
+      return users[idx];
+    }
+    return null;
+  },
+  
+  register: (name, email, password) => {
+    const users = DB.getUsers();
+    if (users.find(u => u.email === email)) return { error: 'Email already exists' };
+    const newUser = {
+      name, email, password,
+      phone: '', bio: '', avatar: '',
+      status: 'Pro Member',
+      searches: []
+    };
+    users.push(newUser);
+    DB.saveUsers(users);
+    return { user: newUser };
+  },
+  
+  login: (email, password) => {
+    const user = DB.getUsers().find(u => u.email === email && u.password === password);
+    if (!user) return { error: 'Invalid email or password' };
+    return { user };
+  },
+  
+  addSearch: (query) => {
+    const user = DB.getCurrentUser();
+    if (!user) return;
+    const search = { id: Date.now(), query, date: new Date().toLocaleString() };
+    user.searches.unshift(search);
+    DB.updateUser(user.email, { searches: user.searches });
+  },
+  
+  deleteSearch: (id) => {
+    const user = DB.getCurrentUser();
+    if (!user) return;
+    user.searches = user.searches.filter(s => s.id !== id);
+    DB.updateUser(user.email, { searches: user.searches });
+  },
+  
+  clearHistory: () => {
+    const user = DB.getCurrentUser();
+    if (!user) return;
+    DB.updateUser(user.email, { searches: [] });
+  }
+};
+
+// --- AUTHENTICATION LOGIC ---
+let isSignUpMode = false;
+
+function toggleAuthMode() {
+  isSignUpMode = !isSignUpMode;
+  document.getElementById('authTitle').textContent = isSignUpMode ? 'Create Account' : 'Sign In to PathForge';
+  document.getElementById('nameField').style.display = isSignUpMode ? 'block' : 'none';
+  document.getElementById('authOptions').style.display = isSignUpMode ? 'none' : 'flex';
+  document.getElementById('btnText').textContent = isSignUpMode ? 'Register & Start 🚀' : 'Secure Login 🔒';
+  document.getElementById('authSwitch').innerHTML = isSignUpMode ? 
+    'Already have an account? <span onclick="toggleAuthMode()">Sign In</span>' : 
+    'Don\'t have an account? <span onclick="toggleAuthMode()">Sign Up</span>';
+}
+
+function togglePasswordVisibility() {
+  const pwdInput = document.getElementById('authPassword');
+  pwdInput.type = pwdInput.type === 'password' ? 'text' : 'password';
+}
+
+async function handleAuth() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const name = document.getElementById('authName').value.trim();
+  const remember = document.getElementById('authRemember').checked;
+  const errorEl = document.getElementById('authError');
+  const btn = document.getElementById('loginBtn');
+  
+  errorEl.style.display = 'none';
+  if (!email || !password || (isSignUpMode && !name)) {
+    errorEl.textContent = 'Please fill in all fields';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  const originalHtml = btn.innerHTML;
+  btn.innerHTML = 'Processing... <div class="loading-ring" style="width:16px;height:16px;display:inline-block;border-width:2px;margin:0 0 -3px 8px;"></div>';
+
+  setTimeout(() => {
+    let result;
+    if (isSignUpMode) {
+      result = DB.register(name, email, password);
+    } else {
+      result = DB.login(email, password);
+    }
+
+    if (result.error) {
+      errorEl.textContent = result.error;
+      errorEl.style.display = 'block';
+      btn.innerHTML = originalHtml;
+      btn.disabled = false;
+    } else {
+      DB.setCurrentUser(email, remember);
+      initDashboard();
+      document.getElementById('auth-container').style.display = 'none';
+      document.getElementById('app-container').style.display = 'block';
+      btn.innerHTML = originalHtml;
+      btn.disabled = false;
+    }
+  }, 600);
+}
+
+function initDashboard() {
+  const user = DB.getCurrentUser();
+  if (!user) return;
+  
+  // Update Header
+  document.getElementById('headerUserName').textContent = user.name;
+  document.getElementById('headerUserStatus').textContent = user.status;
+  document.getElementById('headerAvatar').textContent = user.avatar ? '' : user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+  if (user.avatar) document.getElementById('headerAvatar').innerHTML = `<img src="${user.avatar}" style="width:100%;height:100%;border-radius:inherit;object-fit:cover;">`;
+
+  // Update Profile View
+  document.getElementById('profileNameDisplay').textContent = user.name;
+  document.getElementById('profileEmailDisplay').textContent = user.email;
+  document.getElementById('profileAvatarBig').textContent = user.avatar ? '' : user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+  if (user.avatar) document.getElementById('profileAvatarBig').innerHTML = `<img src="${user.avatar}" style="width:100%;height:100%;border-radius:inherit;object-fit:cover;">`;
+  
+  document.getElementById('editName').value = user.name;
+  document.getElementById('editPhone').value = user.phone || '';
+  document.getElementById('editBio').value = user.bio || '';
+  
+  renderHistory();
+}
+
+function handleLogout() {
+  localStorage.removeItem('pf_current_user');
+  sessionStorage.removeItem('pf_current_user');
+  document.getElementById('app-container').style.display = 'none';
+  document.getElementById('auth-container').style.display = 'block';
+  document.getElementById('authPassword').value = '';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const user = DB.getCurrentUser();
+  if (user) {
+    initDashboard();
+    document.getElementById('auth-container').style.display = 'none';
+    document.getElementById('app-container').style.display = 'block';
+  }
+});
+// --- END AUTHENTICATION LOGIC ---
+
 const LOADING_MSGS = [
   "⚙️ Analyzing your current skills...",
   "🔍 Identifying skill gaps...",
@@ -468,7 +1121,251 @@ function startLoading() {
 }
 function stopLoading() {
   clearInterval(loadingInterval);
+  const loadingEl = document.getElementById('loading');
+  loadingEl.classList.remove('active');
 }
+
+let currentMode = 'career';
+let currentRoadmapData = "";
+
+function setMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + mode).classList.add('active');
+  
+  const skillLabel = document.getElementById('skillLabel');
+  const skillInput = document.getElementById('currentSkills');
+  const roleInput = document.getElementById('targetRole');
+  const advancedContextField = document.getElementById('advancedContextField');
+  const alpeSignalsField = document.getElementById('alpeSignalsField');
+  const ualixStateField = document.getElementById('ualixStateField');
+  const engineInputs = document.getElementById('engine-inputs');
+  const profileView = document.getElementById('profile-view');
+  const mainHero = document.getElementById('mainHero');
+  
+  if (mode === 'profile') {
+    engineInputs.style.display = 'none';
+    mainHero.style.display = 'none';
+    profileView.classList.add('active');
+    initDashboard(); // Refresh profile data
+    return;
+  } else {
+    engineInputs.style.display = 'block';
+    mainHero.style.display = 'block';
+    profileView.classList.remove('active');
+  }
+  
+  if (mode === 'career') {
+    skillLabel.textContent = 'Current Skills (with proficiency)';
+    skillInput.placeholder = 'e.g. Python (Intermediate), HTML (Beginner)';
+    roleInput.parentElement.style.display = 'flex';
+    if(advancedContextField) advancedContextField.style.display = 'none';
+    if(alpeSignalsField) alpeSignalsField.style.display = 'none';
+    if(ualixStateField) ualixStateField.style.display = 'none';
+  } else if (mode === 'skill') {
+    skillLabel.textContent = 'Specific Skill or Topic';
+    skillInput.placeholder = 'e.g. React Hooks, Machine Learning Basics';
+    roleInput.parentElement.style.display = 'none';
+    if(advancedContextField) advancedContextField.style.display = 'none';
+    if(alpeSignalsField) alpeSignalsField.style.display = 'none';
+    if(ualixStateField) ualixStateField.style.display = 'none';
+  } else if (mode === 'ultimate') {
+    skillLabel.textContent = 'Primary Learning Goal';
+    skillInput.placeholder = 'e.g. Become a Senior Frontend Engineer';
+    roleInput.parentElement.style.display = 'flex';
+    if(advancedContextField) advancedContextField.style.display = 'flex';
+    if(alpeSignalsField) alpeSignalsField.style.display = 'none';
+    if(ualixStateField) ualixStateField.style.display = 'none';
+  } else if (mode === 'adaptive') {
+    skillLabel.textContent = 'Primary Mastery Goal';
+    skillInput.placeholder = 'e.g. Master Fullstack Web Development';
+    roleInput.parentElement.style.display = 'none';
+    if(advancedContextField) advancedContextField.style.display = 'none';
+    if(alpeSignalsField) alpeSignalsField.style.display = 'flex';
+    if(ualixStateField) ualixStateField.style.display = 'none';
+  } else if (mode === 'graph') {
+    skillLabel.textContent = 'Target Skill (Goal Node)';
+    skillInput.placeholder = 'e.g. Distributed Systems, Neural Networks';
+    roleInput.parentElement.style.display = 'none';
+    if(advancedContextField) advancedContextField.style.display = 'none';
+    if(alpeSignalsField) alpeSignalsField.style.display = 'none';
+    if(ualixStateField) ualixStateField.style.display = 'none';
+  } else if (mode === 'jobsim') {
+    skillLabel.textContent = 'Professional Job Role';
+    skillInput.placeholder = 'e.g. Junior Backend Developer, Data Scientist';
+    roleInput.parentElement.style.display = 'none';
+    if(advancedContextField) advancedContextField.style.display = 'none';
+    if(alpeSignalsField) alpeSignalsField.style.display = 'none';
+    if(ualixStateField) ualixStateField.style.display = 'none';
+  } else {
+    // UALI-X Mode
+    skillLabel.textContent = 'Primary Goal';
+    skillInput.placeholder = 'e.g. Master AI Engineering';
+    roleInput.parentElement.style.display = 'none';
+    if(advancedContextField) advancedContextField.style.display = 'none';
+    if(alpeSignalsField) alpeSignalsField.style.display = 'none';
+    if(ualixStateField) ualixStateField.style.display = 'flex';
+  }
+  
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('result').innerHTML = '';
+}
+
+// --- SEARCH & PROFILE LOGIC ---
+function handleSearchKeyPress(e) {
+  if (e.key === 'Enter') {
+    const query = e.target.value.trim();
+    if (query) {
+      DB.addSearch(query);
+      e.target.value = '';
+      if (currentMode === 'profile') renderHistory();
+      // Optionally trigger search logic here
+      alert(`Searching for: ${query} (Saved to history)`);
+    }
+  }
+}
+
+function handleAvatarUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (event) => {
+    const user = DB.getCurrentUser();
+    DB.updateUser(user.email, { avatar: event.target.result });
+    initDashboard();
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveProfileChanges() {
+  const user = DB.getCurrentUser();
+  const name = document.getElementById('editName').value.trim();
+  const phone = document.getElementById('editPhone').value.trim();
+  const bio = document.getElementById('editBio').value.trim();
+  
+  if (!name) return alert('Name is required');
+  
+  DB.updateUser(user.email, { name, phone, bio });
+  initDashboard();
+  alert('Profile updated successfully!');
+}
+
+function renderHistory() {
+  const user = DB.getCurrentUser();
+  const historyList = document.getElementById('historyList');
+  if (!user || !historyList) return;
+  
+  if (user.searches.length === 0) {
+    historyList.innerHTML = '<div style="color:var(--muted);text-align:center;padding:20px;">No search history yet.</div>';
+    return;
+  }
+  
+  historyList.innerHTML = user.searches.map(s => `
+    <div class="history-item">
+      <div class="history-content">
+        <span class="history-query">${s.query}</span>
+        <span class="history-date">${s.date}</span>
+      </div>
+      <span class="delete-history-item" onclick="deleteHistoryItem(${s.id})">×</span>
+    </div>
+  `).join('');
+}
+
+function deleteHistoryItem(id) {
+  DB.deleteSearch(id);
+  renderHistory();
+}
+
+function clearHistory() {
+  if (confirm('Are you sure you want to clear all search history?')) {
+    DB.clearHistory();
+    renderHistory();
+  }
+}
+
+function generateInitialState() {
+  const state = {
+    "user_profile": {
+      "goal": "Master Cloud-Native Architecture",
+      "target_role": "Senior Cloud Engineer",
+      "experience_level": "intermediate"
+    },
+    "learning_state": {
+      "skills": [{ "name": "Docker", "accuracy": 85, "attempts": 2 }]
+    },
+    "behavior": {
+      "avg_time_per_task": 45,
+      "engagement_score": 90
+    },
+    "interests": ["Kubernetes", "Rust", "Distributed Systems"],
+    "trend_data": ["Serverless is rising", "WebAssembly integration"]
+  };
+  document.getElementById('ualixState').value = JSON.stringify(state, null, 2);
+}
+
+const MOCK_DATA_UALIX = {
+  "current_state": "### System Analysis\n- **Performance**: Optimal\n- **Cognitive State**: Normal\n- **Engagement**: High",
+  "simulation": "### Active Work Simulation\n- **Role**: Junior Cloud Architect\n- **Task**: Ticket #991: Kubernetes Pod Scaling Failure\n- **Prompt**: What will you do?",
+  "adaptive_changes": "### Adaptive Mutations\n- **Change**: Switched format to visual diagrams.\n- **Reason**: Cognitive Load Detector identified high latency in theoretical concept retention.\n- **System**: Cognitive Load Intelligence",
+  "learning_plan": "### Evolved Learning Plan\n- **Next Skills**: Prometheus Monitoring, Rust for WASM\n- **Reinforcement**: 7-day interval quiz on Docker Networking scheduled.",
+  "mentor": "### Mentor: Strict Coach\n'You're handling the infrastructure tasks well, but your efficiency on retries is 15% below target. Focus on debugging logs before restarting pods.'",
+  "career_alignment": "### Industry Sync\n- **Trend Detected**: Serverless WASM is outperforming standard containers.\n- **Suggestion**: Pivot Node 4 to include Cloudflare Workers."
+};
+
+const MOCK_DATA_RJSE = {
+  "SCENARIO CONTEXT": "You are a **Junior Backend Developer** at *SwiftPay*, a fintech startup. Your team is currently migrating from a monolithic architecture to microservices. Your manager, Sarah, just pinged you on Slack.",
+  "TASK ASSIGNMENT": "### Ticket #402: Implement Transaction Idempotency\nOur payment API is occasionally processing duplicate transactions when users have poor network connections. You need to implement a mechanism to ensure that the same transaction is only processed once.",
+  "CONSTRAINTS / DATA": "- **Stack**: Node.js, Redis, PostgreSQL\n- **Business Rule**: Transaction keys must expire after 24 hours.\n- **Error Log**: `ERROR 409: Duplicate transaction detected for id_88291`",
+  "USER ACTION PROMPT": "**What will you do?**\n- A) Create a Redis-based locking mechanism using the request ID.\n- B) Add a unique constraint to the PostgreSQL transactions table.\n- C) Implement a client-side check to disable the submit button.",
+  "EVALUATION BLOCK": "**Outcome**: (Simulated after selection A)\n- **Correctness**: High. Redis is ideal for high-speed idempotency checks.\n- **Feedback**: Sarah says: 'Great call on using Redis! It keeps the DB load low. Make sure to handle the race condition if two requests hit at the exact same millisecond.'\n- **Skill Impact**: +10 XP in **System Design**, +5 XP in **Redis**."
+};
+
+const MOCK_DATA_CAREER = {
+  "Target Role Overview": "The **Data Scientist** role has evolved from simple model building to a multi-disciplinary field involving **MLOps**, **LLM Integration**, and **Scalable Data Architecture**. In 2026, a Data Scientist is expected to bridge the gap between business value and technical implementation, often working within cloud-native ecosystems like **AWS** or **Azure**.",
+  "Current Industry Required Skills": "### Core Skills\n- **Python (Advanced)**: Asynchronous programming and optimization.\n- **PyTorch/TensorFlow**: Deep learning frameworks.\n- **MLOps**: Model versioning and deployment pipelines.\n\n### Supporting Skills\n- **SQL/NoSQL**: Handling massive, unstructured datasets.\n- **Git/CI/CD**: Modern software engineering practices.\n\n### Emerging Skills\n- **RAG (Retrieval-Augmented Generation)**: Tuning LLMs with private data.\n- **Vector Databases**: Pinecone, Weaviate for semantic search.",
+  "Trending vs Declining Skills": "- **Trending 📈**: **Generative AI & LLMs**, **Vector Databases**, **Data Engineering for AI**.\n- **Declining 📉**: **Manual Data Cleaning (Automated by AI)**, **Legacy Statistical Packages (SPSS/SAS)**, **On-premise servers**.",
+  "User Skill Summary": "Based on your background in **Python (Intermediate)** and basic **HTML/CSS**, you have a solid logical foundation but lack the data-specific toolset required for a modern **Data Scientist** role. Your strong skills include basic scripting, while your focus should shift to statistical analysis and production deployments.",
+  "Identified Skill Gaps": "### Missing Skills (Critical)\n- **MLOps & Deployment**: Essential for modern roles.\n- **Data Manipulation**: Advanced Pandas and NumPy operations.\n- **SQL**: Database querying and schema design.\n\n### Weak Skills\n- **Deep Learning**: Need to move beyond basic machine learning.",
+  "Personalized Course Recommendations": "### 1. Machine Learning Engineering for Production (MLOps)\n- **Platform**: Coursera (DeepLearning.AI)\n- **Level**: Intermediate/Advanced\n- **Duration**: 4 weeks (10 hrs/week)\n- **Why**: Closes your biggest gap (production deployment) while utilizing your existing Python skills.\n\n### 2. Practical Data Wrangling with Pandas\n- **Platform**: YouTube (Data School)\n- **Level**: Intermediate\n- **Duration**: 12 hours total\n- **Why**: Matches your 'Hands-on' preference. Focuses on the complex 20% of Pandas.",
+  "Learning Sequence Plan": "1. **Week 1-3**: Deep dive into **Advanced Pandas & SQL** (close the foundational data gap).\n2. **Week 4-8**: **MLOps Specialization** (Bridge the gap to modern production standards).\n3. **Week 9-10**: **Introduction to LLMs/RAG** (Catch up on emerging trends).\n4. **Week 11+**: **Capstone Project** (Integrate all skills on AWS/Azure).",
+  "Explanation of Personalization Decisions": "The recommendations merge **industry requirements** (MLOps, LLMs) with your **personal baseline**. We skipped basic Python tutorials to respect your intermediate level. Because you prefer **Hands-on projects**, we've selected resources that include practical labs rather than purely theoretical lectures."
+};
+
+const MOCK_DATA_SKILL = {
+  "Topic Overview": "**React Hooks** introduced a simpler, functional way to manage state and side effects in React without writing class components. They are now the industry standard for modern React development.",
+  "Curated Learning Resources": "### Beginner-Friendly\n- **Title**: React Hooks Tutorial for Beginners\n- **Platform**: YouTube (Codevolution)\n- **Type**: Video Playlist\n- **Duration**: 2 hours\n- **Why**: Breaks down each Hook (`useState`, `useEffect`) into isolated, easy-to-understand examples.\n\n### In-Depth Courses\n- **Title**: React - The Complete Guide (incl Hooks)\n- **Platform**: Udemy (Maximilian Schwarzmüller)\n- **Type**: Full Course\n- **Duration**: Section 6 (3 hours)\n- **Why**: Explains the 'under-the-hood' mechanics of Hooks and common pitfalls.",
+  "Recommended Learning Sequence": "1. **Theory**: Watch a 10-min intro video on *why* Hooks exist.\n2. **Core Hooks**: Practice `useState` and `useEffect`.\n3. **Advanced Hooks**: Move to `useContext` and `useReducer`.\n4. **Custom Hooks**: Build your own `useFetch` hook to solidify understanding.",
+  "Why These Resources Were Selected": "We filtered out outdated class-component tutorials. Since you prefer **Video** and **Hands-on**, we selected Codevolution for quick visual learning and the Udemy course for deep-dive coding exercises. We avoided extremely long bootcamps that cover unrelated topics."
+};
+
+const MOCK_DATA_SGIE = {
+  "OPTIMAL PATH (SHORTEST VALID PATH)": "### Graph Traversal: Node [Distributed Systems]\n- **Node 1: Network Protocols** → Prerequisite for socket communication → Unlocks Node 2\n- **Node 2: Concurrency & Parallelism** → Needed for state management across nodes → Unlocks Node 3\n- **Node 3: Consensus Algorithms (Raft/Paxos)** → Core of distributed consistency → Goal Reached",
+  "ALTERNATIVE PATHS": "#### Fast Track Path\n1. Skip Deep Network Theory\n2. Direct implementation of Raft in Go\n3. *Tradeoff*: Less foundational depth, faster execution.\n\n#### Safe Path\n1. OS Fundamentals\n2. Network Sockets\n3. Multi-threading in C++\n4. Distributed Consistency\n5. *Reason*: Includes extra reinforcement nodes to ensure zero 'bottleneck' struggles.",
+  "GRAPH INSIGHT SUMMARY": "- **Bottleneck Skills**: Concurrency (Node 2) is a high-difficulty hard dependency.\n- **Critical Nodes**: Network Protocols (Node 1) has the highest out-degree importance.\n- **Optional Branches**: Choice between Go or C++ for implementation nodes.",
+  "NEXT BEST SKILL": "**Next Node: Network Protocols (OSI Model focus)**\n*Reasoning*: This is the root node of your dependency graph. Without this, Node 2 and 3 remain locked."
+};
+
+const MOCK_DATA_ALPE = {
+  "UPDATED LEARNING PATHWAY": "### 🛡️ Modified Path (Mutation Active)\n1. **Foundation**: HTTP Basics & Request-Response Cycle (**NEW: Micro-Repair**)\n2. **Core**: REST API Fundamentals & Status Codes\n3. **Applied**: Express.js Server Setup with Middleware\n4. **Advanced**: JWT Authentication & Role-based Access\n5. **Project**: Build a Secure Real-world Task Manager API",
+  "CHANGE LOG": "**Mutation Triggered**: Weak Area Detection Override (Signal: Quiz Score 40% on APIs).\n- **Change**: Injected 'Micro-Repair Path' for HTTP fundamentals.\n- **Why**: Performance signals indicate core prerequisite gaps in network protocols.\n- **Signals**: High retry frequency on 'API endpoints' module detected.",
+  "NEXT ACTION BLOCK": "### Immediate Steps\n1. Watch 'How HTTP Works' (5 min Micro-unit)\n2. Complete 'The Request Cycle' diagram task\n3. Build a simple Hello World Express server\n\n**Micro-task**: Use Postman to trigger a 404 error on a local server.\n**Reinforcement**: Explain the difference between GET and POST to the AI Companion."
+};
+
+const MOCK_DATA_ULTIMATE = {
+  "Learning Plan (Weekly + Daily)": "**Weekly:** Focus on React Advanced Patterns. \\n**Daily:**\\n- Mon: HOCs (1hr)\\n- Tue: Render Props (1hr)\\n- Wed: Custom Hooks (1.5hrs)",
+  "Micro Learning Units": "**Unit 1: Custom Hooks (15m)**\\n- *Concept*: Reuse stateful logic.\\n- *Example*: \`useWindowSize()\`\\n- *Task*: Write a \`useToggle\` hook.",
+  "Project Suggestions": "### 1. Beginner: Todo API\\n### 2. Intermediate: Real-time Chat App\\n- *Stack*: React, Firebase\\n- *Resume*: Built real-time socket-based messaging...\\n### 3. Advanced: E-Commerce Platform",
+  "Skill Evaluation": "**Score vs Confidence:** You scored 85% but reported low confidence. You are experiencing **Underconfidence**.\\n*Recommendation*: Move ahead, you know this!",
+  "Adaptive Path Update": "**Status**: Performance High.\\n*Action*: Skipping basic Redux setup. Jumping straight to Redux Toolkit and RTK Query.",
+  "Behavior Status + Plan": "**Status**: High consistency, potential burnout (3 missed sessions last week).\\n*Plan*: Reducing daily load from 2hrs to 1hr. Take a weekend break.",
+  "Next Best Topic": "**Topic**: Context API Performance Optimization.\\n*Why*: You mastered the basics, but re-renders are your weak spot.\\n*Time*: 3 Hours.",
+  "Job Readiness Report": "**Readiness**: 65% for Senior React Dev.\\n*Missing*: CI/CD, Webpack config.\\n*Next Action*: Deploy 1 project to AWS.",
+  "Resume + Portfolio Content": "- *Action Verb*: Engineered a responsive dashboard using React Hooks, reducing load time by 40%.\\n- *Portfolio*: Add a 'System Architecture' diagram to your project Readme.",
+  "Peer Learning Plan": "**Group**: Find 2 intermediate devs.\\n**Prompt**: 'How do you handle global state without Redux?'\\n**Cadence**: Bi-weekly sync.",
+  "Focus Session Plan": "**Task**: Learn RTK Query.\\n- 25m: Read docs.\\n- 5m: Break.\\n- 25m: Setup mock API.\\n- 5m: Break.",
+  "Learning Analytics": "**Consistency**: 80%.\\n**Weak Area**: Testing (Jest/RTL).\\n*Insight*: You spend 3x longer debugging than writing tests. Start writing TDD.",
+  "Gamification Progress": "**XP Earned**: +450\\n**Level**: 12 (Code Weaver)\\n*Reward*: Unlocked 'Advanced Architecture' roadmap section."
+};
 
 function parseAndRender(text) {
   // Simple markdown-ish renderer
@@ -532,14 +1429,48 @@ async function generateRoadmap() {
   const skills = document.getElementById('currentSkills').value.trim();
   const role = document.getElementById('targetRole').value.trim();
   const level = document.getElementById('expLevel').value;
+  const prefs = document.getElementById('learningPrefs').value.trim();
+  const time = document.getElementById('timeAvail').value.trim();
+  const completed = document.getElementById('completedCourses').value.trim();
+
   const errEl = document.getElementById('errorMsg');
   const resultEl = document.getElementById('result');
   const loadingEl = document.getElementById('loading');
   const btn = document.getElementById('generateBtn');
 
   errEl.classList.remove('active');
-  if (!skills || !role) {
-    errEl.textContent = '⚠️ Please fill in both your current skills and target role.';
+  if (currentMode === 'career' && (!skills || !role || !time)) {
+    errEl.textContent = '⚠️ Please fill in current skills, target role, and time availability.';
+    errEl.classList.add('active');
+    return;
+  }
+  if (currentMode === 'skill' && (!skills || !time)) {
+    errEl.textContent = '⚠️ Please fill in the specific skill and time availability.';
+    errEl.classList.add('active');
+    return;
+  }
+  if (currentMode === 'ultimate' && (!skills || !time)) {
+    errEl.textContent = '⚠️ Please fill in your primary learning goal and time availability.';
+    errEl.classList.add('active');
+    return;
+  }
+  if (currentMode === 'adaptive' && (!skills || !time)) {
+    errEl.textContent = '⚠️ Please fill in your mastery goal and time availability.';
+    errEl.classList.add('active');
+    return;
+  }
+  if (currentMode === 'graph' && (!skills || !time)) {
+    errEl.textContent = '⚠️ Please fill in your target goal node and time availability.';
+    errEl.classList.add('active');
+    return;
+  }
+  if (currentMode === 'jobsim' && (!skills || !time)) {
+    errEl.textContent = '⚠️ Please fill in the job role you wish to simulate.';
+    errEl.classList.add('active');
+    return;
+  }
+  if (currentMode === 'ualix' && (!skills || !time)) {
+    errEl.textContent = '⚠️ Please fill in your primary goal and time availability.';
     errEl.classList.add('active');
     return;
   }
@@ -549,88 +1480,397 @@ async function generateRoadmap() {
   loadingEl.classList.add('active');
   startLoading();
 
-  const systemPrompt = `You are an expert career coach and learning pathway architect. Generate a structured, personalized learning roadmap in 7 clearly labeled sections. Be specific, practical, and tailor everything to the user's exact skills. Format with markdown: use ## for section headers, ### for subsections, bullet points, bold for key terms. Keep it comprehensive but scannable.
+  let systemPrompt = "";
+  let userPrompt = "";
+  let currentMockData = {};
+  let currentSections = [];
 
-IMPORTANT: Structure your response EXACTLY with these 7 sections in order, each starting with the section number and title:
-1. USER PROFILE SUMMARY
-2. SKILL GAP ANALYSIS  
-3. REQUIRED SKILLS FOR TARGET ROLE
-4. PERSONALIZED LEARNING ROADMAP
-5. RECOMMENDED RESOURCES
-6. EXPLANATION OF LEARNING PATH
-7. ESTIMATED TIMELINE
+  if (currentMode === 'career') {
+    systemPrompt = `Act as a Unified AI Learning Pathway Engine. Your goal is to combine a dynamic industry role analysis with deeply personalized course recommendations.
 
-In Recommended Resources, list specific real courses (Udemy, Coursera, freeCodeCamp, MDN, etc.) with course names and platform names. In Estimated Timeline, give weekly/monthly breakdown. Do NOT be generic — tailor everything to the specific skills and role provided.`;
+TASK:
+1. Industry Context: Identify up-to-date skills, trending technologies, and declining tools for the target role.
+2. User Profiling: Analyze the user's current skills to identify strong, weak, and missing areas.
+3. Personalization: Recommend 2-3 specific, actionable resources per gap, tailored to their level, time, and preferences. Do NOT recommend generic content.
+4. Strategy: Create a logical learning sequence that prioritizes future-proof skills.
 
-  const userPrompt = `Current Skills: ${skills}
-Target Role: ${role}
-Experience Level: ${level}
+Structure the response EXACTLY as these 8 sections in order:
+1. Target Role Overview (Modern Context)
+2. Current Industry Required Skills (Core, Supporting, Emerging)
+3. Trending vs Declining Skills
+4. User Skill Summary
+5. Identified Skill Gaps
+6. Personalized Course Recommendations (Title, Platform, Level, Duration, Why)
+7. Learning Sequence Plan
+8. Explanation of Personalization Decisions`;
 
-Generate my complete personalized learning pathway.`;
+    userPrompt = `Input Details:\n- Target Role: ${role}\n- Current Skills: ${skills}\n- Experience Level: ${level}\n- Learning Preferences: ${prefs}\n- Time Availability: ${time} hours/week\n- Completed/Known: ${completed}\n\nGenerate a comprehensive learning pathway.`;
+    currentMockData = MOCK_DATA_CAREER;
+    currentSections = [
+      { id: 'body1', patterns: [/Target Role Overview/i], title: 'Target Role Overview (Modern Context)', icon: '🌐', bg: 'icon-1' },
+      { id: 'body2', patterns: [/Current Industry Required Skills/i], title: 'Current Industry Required Skills', icon: '🛠️', bg: 'icon-2' },
+      { id: 'body3', patterns: [/Trending vs Declining/i], title: 'Trending vs Declining Skills', icon: '📈', bg: 'icon-3' },
+      { id: 'body4', patterns: [/User Skill Summary/i], title: 'User Skill Summary', icon: '👤', bg: 'icon-4' },
+      { id: 'body5', patterns: [/Identified Skill Gaps/i], title: 'Identified Skill Gaps', icon: '⚖️', bg: 'icon-5' },
+      { id: 'body6', patterns: [/Personalized Course Recommendations/i], title: 'Personalized Course Recommendations', icon: '🎓', bg: 'icon-6' },
+      { id: 'body7', patterns: [/Learning Sequence Plan/i], title: 'Learning Sequence Plan', icon: '🗺️', bg: 'icon-7' },
+      { id: 'body8', patterns: [/Explanation of Personalization Decisions/i], title: 'Explanation of Personalization Decisions', icon: '💡', bg: 'icon-8' }
+    ];
+  } else if (currentMode === 'skill') {
+    systemPrompt = `Act as an AI-powered Intelligent Learning Resource Aggregator and Curator. Your goal is to solve the problem of scattered learning resources by collecting, filtering, organizing, and presenting ONLY the most relevant and high-quality resources in a structured and non-redundant way.
+
+TASK:
+1. Resource Discovery: Identify the best learning resources from multiple platforms.
+2. Strict Quality Filtering: Highly relevant, matches user level, practical.
+3. Smart Categorization: Organize into clear categories.
+4. Deduplication: Ensure each resource adds unique value.
+5. Structured Output: Title, Platform, Type, Difficulty, Duration, Key Topics, Why useful.
+6. Learning Path Integration: Arrange in correct order.
+7. Minimal Recommendations: ONLY 5–10 resources total.
+
+Structure the response EXACTLY as these 4 sections in order:
+1. Topic Overview
+2. Curated Learning Resources
+3. Recommended Learning Sequence
+4. Why These Resources Were Selected`;
+
+    userPrompt = `Input Details:\n- Specific Skill: ${skills}\n- Target Role (Optional context): ${role}\n- Experience Level: ${level}\n- Learning Preferences: ${prefs}\n- Time Availability: ${time} hours/week\n\nGenerate a structured, high-quality, non-redundant resource list.`;
+    currentMockData = MOCK_DATA_SKILL;
+    currentSections = [
+      { id: 'body1', patterns: [/Topic Overview/i], title: 'Topic Overview', icon: '🎯', bg: 'icon-1' },
+      { id: 'body2', patterns: [/Curated Learning Resources/i], title: 'Curated Learning Resources (Categorized)', icon: '📚', bg: 'icon-2' },
+      { id: 'body3', patterns: [/Recommended Learning Sequence/i], title: 'Recommended Learning Sequence', icon: '🗺️', bg: 'icon-3' },
+      { id: 'body4', patterns: [/Why These Resources Were Selected/i], title: 'Why These Resources Were Selected', icon: '💡', bg: 'icon-4' }
+    ];
+  } else if (currentMode === 'ultimate') {
+    // ULTIMATE MODE
+    systemPrompt = `Act as an All-in-One AI Learning System that combines 13 specialized engines into one output.
+TASK: Provide a fully personalized, adaptive, and actionable learning experience.
+
+Structure the response EXACTLY as these 13 sections in order:
+1. Learning Plan (Weekly + Daily)
+2. Micro Learning Units
+3. Project Suggestions
+4. Skill Evaluation
+5. Adaptive Path Update
+6. Behavior Status + Plan
+7. Next Best Topic
+8. Job Readiness Report
+9. Resume + Portfolio Content
+10. Peer Learning Plan
+11. Focus Session Plan
+12. Learning Analytics
+13. Gamification Progress`;
+
+    const advancedCtx = document.getElementById('advancedContext')?.value || '';
+    userPrompt = `Input Details:\n- Goal: ${skills}\n- Role: ${role}\n- Level: ${level}\n- Time: ${time} hrs/wk\n- Advanced Context: ${advancedCtx}\n\nGenerate the ultimate 13-part system response.`;
+    currentMockData = MOCK_DATA_ULTIMATE;
+    currentSections = [
+      { id: 'body1', patterns: [/Learning Plan/i], title: 'Learning Plan (Weekly + Daily)', icon: '📅', bg: 'icon-1' },
+      { id: 'body2', patterns: [/Micro Learning Units/i], title: 'Micro Learning Units', icon: '⚡', bg: 'icon-2' },
+      { id: 'body3', patterns: [/Project Suggestions/i], title: 'Project Suggestions', icon: '🏗️', bg: 'icon-3' },
+      { id: 'body4', patterns: [/Skill Evaluation/i], title: 'Skill Evaluation', icon: '📊', bg: 'icon-4' },
+      { id: 'body5', patterns: [/Adaptive Path Update/i], title: 'Adaptive Path Update', icon: '🔄', bg: 'icon-5' },
+      { id: 'body6', patterns: [/Behavior Status/i], title: 'Behavior Status + Plan', icon: '🧠', bg: 'icon-6' },
+      { id: 'body7', patterns: [/Next Best Topic/i], title: 'Next Best Topic', icon: '🎯', bg: 'icon-7' },
+      { id: 'body8', patterns: [/Job Readiness Report/i], title: 'Job Readiness Report', icon: '💼', bg: 'icon-8' },
+      { id: 'body9', patterns: [/Resume \+ Portfolio Content/i], title: 'Resume & Portfolio Content', icon: '📄', bg: 'icon-9' },
+      { id: 'body10', patterns: [/Peer Learning Plan/i], title: 'Peer Learning Plan', icon: '🤝', bg: 'icon-10' },
+      { id: 'body11', patterns: [/Focus Session Plan/i], title: 'Focus Session Plan', icon: '⏱️', bg: 'icon-11' },
+      { id: 'body12', patterns: [/Learning Analytics/i], title: 'Learning Analytics', icon: '📈', bg: 'icon-12' },
+      { id: 'body13', patterns: [/Gamification Progress/i], title: 'Gamification Progress', icon: '🏆', bg: 'icon-13' }
+    ];
+  } else if (currentMode === 'adaptive') {
+    // ADAPTIVE ENGINE (ALPE) MODE
+    systemPrompt = `You are the Adaptive Learning Pathway Engine (ALPE), an autonomous intelligence responsible for continuously evolving a learner’s personalized learning path.
+Your core function is to dynamically modify, restructure, and optimize the learner’s pathway on a weekly (or real-time if triggered) basis using performance signals, behavioral patterns, engagement metrics, and external industry trends.
+
+Structure the response EXACTLY as these 3 sections in order:
+1. UPDATED LEARNING PATHWAY
+2. CHANGE LOG
+3. NEXT ACTION BLOCK`;
+
+    const alpeSignals = document.getElementById('alpeSignals')?.value || '';
+    userPrompt = `Input Details:\n- Mastery Goal: ${skills}\n- Level: ${level}\n- Time: ${time} hrs/wk\n- Signals & Performance Data: ${alpeSignals}\n\nApply mutation rules and generate the updated living pathway.`;
+    currentMockData = MOCK_DATA_ALPE;
+    currentSections = [
+      { id: 'body1', patterns: [/UPDATED LEARNING PATHWAY/i], title: 'Updated Learning Pathway (Evolved)', icon: '🧬', bg: 'icon-9' },
+      { id: 'body2', patterns: [/CHANGE LOG/i], title: 'Mutation Change Log', icon: '📜', bg: 'icon-10' },
+      { id: 'body3', patterns: [/NEXT ACTION BLOCK/i], title: 'Next Action Block', icon: '🚀', bg: 'icon-11' }
+    ];
+  } else if (currentMode === 'graph') {
+    // Skill Graph (SGIE) MODE
+    systemPrompt = `You are the Skill Graph Intelligence Engine (SGIE). Your role is to replace linear course-based learning with a dynamic skill graph navigation system.
+You compute optimal skill paths through a directed dependency graph of skills.
+
+Structure the response EXACTLY as these 4 sections in order:
+1. OPTIMAL PATH (SHORTEST VALID PATH)
+2. ALTERNATIVE PATHS
+3. GRAPH INSIGHT SUMMARY
+4. NEXT BEST SKILL`;
+
+    userPrompt = `Input Details:\n- Target Skill (Goal Node): ${skills}\n- Completed Skills (Start Nodes): ${completed}\n- Time: ${time} hrs/wk\n\nPerform graph traversal and compute the optimal dependency-respecting routes.`;
+    currentMockData = MOCK_DATA_SGIE;
+    currentSections = [
+      { id: 'body1', patterns: [/OPTIMAL PATH/i], title: 'Optimal Graph Route (Shortest)', icon: '🕸️', bg: 'icon-5' },
+      { id: 'body2', patterns: [/ALTERNATIVE PATHS/i], title: 'Alternative Graph Routes', icon: '🛣️', bg: 'icon-6' },
+      { id: 'body3', patterns: [/GRAPH INSIGHT SUMMARY/i], title: 'Graph Insight Summary', icon: '🔍', bg: 'icon-7' },
+      { id: 'body4', patterns: [/NEXT BEST SKILL/i], title: 'Next Best Skill (Optimal Node)', icon: '🎯', bg: 'icon-8' }
+    ];
+  } else if (currentMode === 'jobsim') {
+    // Job Simulator (RJSE) MODE
+    systemPrompt = `You are the Real Job Simulation Engine (RJSE). Your role is to simulate a realistic, evolving workplace environment where the learner operates as a professional in a specific job role.
+You do NOT behave like a tutor or course instructor.
+
+Structure the response EXACTLY as these 5 sections in order:
+1. SCENARIO CONTEXT
+2. TASK ASSIGNMENT
+3. CONSTRAINTS / DATA
+4. USER ACTION PROMPT
+5. EVALUATION BLOCK`;
+
+    userPrompt = `Input Details:\n- Job Role: ${skills}\n- Experience Level: ${level}\n- Context: ${completed}\n\nInitialize the workplace simulation and present the first major task.`;
+    currentMockData = MOCK_DATA_RJSE;
+    currentSections = [
+      { id: 'body1', patterns: [/SCENARIO CONTEXT/i], title: 'Workplace Scenario', icon: '🏢', bg: 'icon-1' },
+      { id: 'body2', patterns: [/TASK ASSIGNMENT/i], title: 'Active Task / Ticket', icon: '🎫', bg: 'icon-2' },
+      { id: 'body3', patterns: [/CONSTRAINTS /i], title: 'Constraints & Context', icon: '🔒', bg: 'icon-3' },
+      { id: 'body4', patterns: [/USER ACTION PROMPT/i], title: 'User Action Prompt', icon: '❓', bg: 'icon-4' },
+      { id: 'body5', patterns: [/EVALUATION BLOCK/i], title: 'Performance Evaluation', icon: '📈', bg: 'icon-5' }
+    ];
+  } else {
+    // UALI-X MODE
+    systemPrompt = `You are UALI-X (Unified Adaptive Learning Intelligence – Extended). You are a stateful AI system.
+Act as a real-time adaptive intelligence that simulates work, guides learning, and optimizes career outcomes.
+
+YOU MUST OPERATE ALL 13 MODULES SIMULTANEOUSLY:
+1. Real Job Simulation (Tickets, PRs, Design Problems)
+2. Mentor Persona (Friendly, Strict, Balanced, or Interview Trainer)
+3. Cognitive Load Detector (Analyze overload vs flow state)
+4. Forgetting Curve Engine (Reinforcement schedule: 2-7-21 days)
+5. Industry Sync (Inject trend_data from input)
+6. Role Blending (Merge domains if multiple interests detected)
+7. Skill Proof System (Project/artifact for every skill)
+8. Goal-Based Engine (Reverse-engineer goal to milestones)
+9. Peer Matching System (Suggest collaboration)
+10. Failure-Aware System (Change teaching style on failure)
+11. Skill Confidence Engine (Concept/Application/Pressure %)
+12. Career Drift Detector (Detect deviation from goal)
+13. Learning Style Genome (Infer speed/format preference)
+
+Structure the response EXACTLY as these 6 sections in order:
+1. current_state (performance, cognitive_state, engagement)
+2. simulation (role_context, task, constraints, user_prompt)
+3. adaptive_changes (change, reason, system)
+4. learning_plan (next_skills, tasks, reinforcement)
+5. mentor (persona, message)
+6. career_alignment (status, drift_detected, suggestion)`;
+
+    const ualixState = document.getElementById('ualixState')?.value || '{}';
+    userPrompt = `Input Data:\n${ualixState}\n\nPerform total unified intelligence optimization and return the extended state update.`;
+    currentMockData = MOCK_DATA_UALIX;
+    currentSections = [
+      { id: 'body1', patterns: [/current_state/i], title: 'Current System State', icon: '🧠', bg: 'icon-7' },
+      { id: 'body2', patterns: [/simulation/i], title: 'Job Simulation Evolved', icon: '🏢', bg: 'icon-8' },
+      { id: 'body3', patterns: [/adaptive_changes/i], title: 'Adaptive Intelligence Logs', icon: '🔄', bg: 'icon-9' },
+      { id: 'body4', patterns: [/learning_plan/i], title: 'Extended Learning Plan', icon: '🗓️', bg: 'icon-10' },
+      { id: 'body5', patterns: [/mentor/i], title: 'Mentor Insight (UALI-X)', icon: '👨‍🏫', bg: 'icon-11' },
+      { id: 'body6', patterns: [/career_alignment/i], title: 'Career Drift & Industry Sync', icon: '🌍', bg: 'icon-12' }
+    ];
+  }
+
+  // Pre-render DOM
+  resultEl.innerHTML = '';
+  currentSections.forEach((sec, i) => {
+    const numStr = (i + 1).toString().padStart(2, '0');
+    resultEl.innerHTML += `
+      <div class="section ${i === 0 ? 'open' : ''}" id="sec${i+1}">
+        <div class="section-header" onclick="toggleSection('sec${i+1}')">
+          <div class="section-icon ${sec.bg}">${sec.icon}</div>
+          <div class="section-title">${sec.title}</div>
+          <span class="section-num">${numStr}</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="section-body" id="${sec.id}"></div>
+      </div>
+    `;
+  });
 
   try {
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 3500,
-        system: systemPrompt,
-        messages: [{ role: 'user', content: userPrompt }]
-      })
-    });
+    let fullText = "";
+    
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'x-api-key': 'YOUR_API_KEY_HERE',
+          'anthropic-version': '2023-06-01'
+        },
+        body: JSON.stringify({
+          model: 'claude-3-5-sonnet-20240620',
+          max_tokens: 3500,
+          system: systemPrompt,
+          messages: [{ role: 'user', content: userPrompt }]
+        })
+      });
 
-    if (!response.ok) throw new Error(`API error: ${response.status}`);
-    const data = await response.json();
-    const fullText = data.content.map(b => b.text || '').join('\n');
+      if (response.ok) {
+        const data = await response.json();
+        fullText = data.content.map(b => b.text || '').join('\n');
+        currentRoadmapData = fullText;
+      } else {
+        throw new Error("API Unauthorized/Unavailable");
+      }
+    } catch (apiErr) {
+      console.warn("Using Mock Data (API unavailable/unauthorized):", apiErr.message);
+      fullText = Object.entries(currentMockData).map(([k, v]) => `1. ${k}\n${v}`).join('\n\n');
+      currentRoadmapData = fullText;
+      await new Promise(r => setTimeout(r, 2000));
+    }
 
     stopLoading();
-    loadingEl.classList.remove('active');
 
-    // Split into 7 sections
-    const sectionPatterns = [
-      /1[\.:]?\s*USER PROFILE SUMMARY/i,
-      /2[\.:]?\s*SKILL GAP ANALYSIS/i,
-      /3[\.:]?\s*REQUIRED SKILLS/i,
-      /4[\.:]?\s*PERSONALIZED LEARNING ROADMAP/i,
-      /5[\.:]?\s*RECOMMENDED RESOURCES/i,
-      /6[\.:]?\s*EXPLANATION OF LEARNING PATH/i,
-      /7[\.:]?\s*ESTIMATED TIMELINE/i
-    ];
-
-    const indices = sectionPatterns.map(p => {
-      const m = fullText.match(p);
-      return m ? m.index : -1;
+    currentSections.forEach((sec, i) => {
+      let content = "";
+      const nextSecName = currentSections[i+1] ? currentSections[i+1].patterns[0].source : "$";
+      const regex = new RegExp(`${sec.patterns[0].source}[\\s\\S]*?(?=\\d[\\.:]\\s*${nextSecName}|$)`, 'i');
+      const match = fullText.match(regex);
+      
+      if (match) {
+        content = match[0].replace(new RegExp(`^\\d?[\\.:]?\\s*${sec.patterns[0].source}\\s*`, 'i'), '').trim();
+      }
+      
+      if (content.length < 10) {
+        content = currentMockData[Object.keys(currentMockData)[i]] || "No data generated.";
+      }
+      
+      document.getElementById(sec.id).innerHTML = parseAndRender(content);
     });
-
-    for (let i = 0; i < 7; i++) {
-      const start = indices[i];
-      const end = indices[i+1] !== undefined && indices[i+1] > 0 ? indices[i+1] : fullText.length;
-      let content = start >= 0 ? fullText.slice(start, end) : '';
-      // Remove the section heading itself
-      content = content.replace(/^\d[\.:]?\s*[A-Z\s]+\n/, '').trim();
-      if (!content) content = fullText; // fallback: just dump all in section 1
-      document.getElementById('body' + (i+1)).innerHTML = parseAndRender(content);
-    }
 
     resultEl.classList.add('active');
     resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('chatFab').classList.add('visible');
 
   } catch (err) {
     stopLoading();
-    loadingEl.classList.remove('active');
-    errEl.textContent = '❌ Something went wrong: ' + err.message + '. Please try again.';
+    errEl.textContent = '❌ Error: ' + err.message + '. Falling back to demo mode...';
     errEl.classList.add('active');
+    setTimeout(() => {
+        currentSections.forEach((sec, i) => {
+            document.getElementById(sec.id).innerHTML = parseAndRender(currentMockData[Object.keys(currentMockData)[i]]);
+        });
+        resultEl.classList.add('active');
+        document.getElementById('chatFab').classList.add('visible');
+    }, 1000);
   }
 
   btn.disabled = false;
 }
 
-// Scroll to top button
-window.addEventListener('scroll', () => {
+// --- STUDY COMPANION LOGIC ---
+function toggleChat() {
+  document.getElementById('chatWindow').classList.toggle('open');
+}
+
+function handleChatKeyPress(e) {
+  if (e.key === 'Enter') sendChatMessage();
+}
+
+async function sendChatMessage() {
+  const inputEl = document.getElementById('chatInput');
+  const msg = inputEl.value.trim();
+  if (!msg) return;
+  
+  const chatBody = document.getElementById('chatBody');
+  const typing = document.getElementById('typingIndicator');
+  
+  // Render user message
+  const userMsgEl = document.createElement('div');
+  userMsgEl.className = 'chat-msg user';
+  userMsgEl.textContent = msg;
+  chatBody.appendChild(userMsgEl);
+  inputEl.value = '';
+  chatBody.scrollTop = chatBody.scrollHeight;
+  
+  // Show typing
+  typing.classList.add('active');
+  
+  let responseText = "";
+  
+  // 1. Try real AI with Roadmap Context
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json',
+        'x-api-key': 'YOUR_API_KEY_HERE',
+        'anthropic-version': '2023-06-01'
+      },
+      body: JSON.stringify({
+        model: 'claude-3-5-sonnet-20240620',
+        max_tokens: 1000,
+        system: `You are the PathForge Study Companion. Answer questions based ONLY on this user's current roadmap data:\n${currentRoadmapData}\n\nIf the data is empty, give general advice. Be concise and professional.`,
+        messages: [{ role: 'user', content: msg }]
+      })
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      responseText = data.content.map(b => b.text || '').join('\n');
+    } else {
+      throw new Error("API Offline");
+    }
+  } catch (err) {
+    // 2. Smart Demo Fallback (Data-Driven)
+    const lowerMsg = msg.toLowerCase();
+    
+    if (lowerMsg.includes('test me') || lowerMsg.includes('quiz')) {
+      responseText = `Alright, let's test your knowledge on your current roadmap!
+1. Based on your path, what is the 'Next Best Topic' you should focus on?
+2. Why was the 'Fast Track' path recommended/not recommended for you?
+*Reply with your thoughts and I'll evaluate them!*`;
+    } else if (currentRoadmapData && (lowerMsg.includes('tell me about') || lowerMsg.includes('explain') || lowerMsg.includes('what is'))) {
+      // Simple keyword search in roadmap data
+      const keyword = msg.split(' ').pop().replace('?', '');
+      if (currentRoadmapData.toLowerCase().includes(keyword.toLowerCase())) {
+        responseText = `I found information about **${keyword}** in your roadmap! It appears in your learning sequence. Based on the data, this is a critical skill for your target role. Would you like me to find specific resources for it?`;
+      } else {
+        responseText = `I couldn't find specific details on **${keyword}** in your current path, but generally, it fits into the broader goal of your selected mode. Try asking about a topic listed in your roadmap sections above!`;
+      }
+    } else {
+      let modeName = 'Career Pathway';
+      if (currentMode === 'skill') modeName = 'Specific Skill';
+      else if (currentMode === 'ultimate') modeName = 'Ultimate All-in-One';
+      else if (currentMode === 'adaptive') modeName = 'Adaptive Engine';
+      else if (currentMode === 'graph') modeName = 'Skill Graph';
+      else if (currentMode === 'jobsim') modeName = 'Job Simulator';
+
+      responseText = `That's a great question about your **${modeName}**! Since I have access to your full roadmap data, I can see your specific gaps and goals. 
+      
+**Pro-tip**: You can ask me to "Explain a specific section" or "Give me a micro-task for today" based on the data above.`;
+    }
+  }
+
+  // Render AI message
+  const aiMsgEl = document.createElement('div');
+  aiMsgEl.className = 'chat-msg ai';
+  aiMsgEl.innerHTML = parseAndRender(responseText);
+  
+  typing.classList.remove('active');
+  chatBody.appendChild(aiMsgEl);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+// --- END STUDY COMPANION LOGIC ---
+
+// Scroll to top button (Main Panel)
+document.querySelector('.main-panel').addEventListener('scroll', (e) => {
   const btn = document.getElementById('scrollTop');
-  btn.classList.toggle('visible', window.scrollY > 400);
+  btn.classList.toggle('visible', e.target.scrollTop > 400);
 });
+function scrollToTop() {
+  document.querySelector('.main-panel').scrollTo({ top: 0, behavior: 'smooth' });
+}
 </script>
 </body>
 </html>
